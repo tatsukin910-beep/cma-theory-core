@@ -52,7 +52,21 @@ Confirm CURRENT names against `cma-drive-hygiene/references/current-map.md` and 
 
 Default split is four notebooks plus one Gem. See `references/source-set-catalog.md`.
 
-For API calls (`google-genai`, Google AI Studio, or Antigravity), prepare a `# Gemini API handoff` block using the template in `references/gemini-api-handoff.md`. Specify exactly one source set. Do not dump the full tree.
+For API calls (`google-genai`, Google AI Studio, or Antigravity), prepare a `# Gemini API handoff` block using the template in `references/gemini-api-handoff.md`. Specify exactly one source set (A–G). Do not dump the full tree.
+
+## Source sets (A–G) 分類・境界定義
+
+API 照会および Google AI プロジェクト投入時は、以下の A〜G 区分から目的に合う1つを指定し、混在・汚染を防ぐ。
+
+| Source set | 区分名 | 対象ドキュメント・範囲 | 主な用途・タスク | 参照禁止対象 |
+| :--- | :--- | :--- | :--- | :--- |
+| **A** | **理論コア・定義** | `Theory Definition v2.0` (DOI: 10.5281/zenodo.21876469)<br>`Official Terminology v1.0.1` (DOI: 10.5281/zenodo.22205874)<br>`Research Architecture v2.1` (DOI: 10.5281/zenodo.22052937) | 定義確認、層分類の照合、概念境界の確認 | 個人の未検証経験、旧版・アーカイブ、下書き |
+| **B** | **学術論文・原稿** | 査読論文ドラフト、APA 7th 準拠原稿、学術背景資料 | 原稿チェック、先行研究引用照合、論理構成 | 未査読の私的ノート、SNS文体 |
+| **C** | **当事者事例・質的データ** | 匿名化された当事者手記、質的観察記録、インタビューログ | 事例検討、現場現象の分析（*Experience ≠ Theory*） | 理論正本としての扱い（一般化の禁止） |
+| **D** | **Web・公開データ** | `tatsuki-nakamura.com` ソース、JSON-LD、構造化データ | サイト改修、スキーマ検証、公開メタデータ確認 | 非公開ドラフト、未確定仮説 |
+| **E** | **対外発信・初見向け** | X（旧Twitter）ポスト原案、noteエッセイ、研修スライド骨子 | X/note/スライド作成、初見向け平易化 | 学術論文の直接転用、難解な圧縮語 |
+| **F** | **制度・法規・公的資料** | 障害福祉サービス関係法令、自治体通報・指導指針、公的統計 | 制度的無応答の事実確認、法令根拠照合 | 私的解釈のみによる断定 |
+| **G** | **開発・実装・運用** | Antigravity 設定、gcloud/GitHub 運用スクリプト、API環境コード | OS・インフラ設定、自動化スクリプト、CLI操作 | 理論定義・学術判断 |
 
 ## CURRENT masters (include)
 
