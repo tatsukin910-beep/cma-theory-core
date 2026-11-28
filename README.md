@@ -6,13 +6,11 @@ CMAは診断・治療・スコアリングを目的としない非診断的構�
 
 ## 内容
 
-現行の正本テキストは、このリポジトリの Release からは作っていません。
+- `docs/CMA_Theory_Definition_v2.1.1.md`: Theory Definition Version 2.1.1（2026-11-23）の最新定義ソース Markdown です（Zenodo DOI 発行待ち）。
+- 引用可能な Zenodo 固定済みの正本 PDF は Theory Definition v2.1（DOI: `10.5281/zenodo.24218373`）および v2.0（DOI: `10.5281/zenodo.21876469`）です。
+- 用語規範は Official Terminology v1.0.1（DOI: `10.5281/zenodo.22205874`）、方法論参照は Research Architecture V2.1（DOI: `10.5281/zenodo.22052937`）です。
 
-- Theory Definition v2.0 は、手動アーカイブとして Zenodo に固定済みです。引用可能な正本はこの PDF です。
-- 用語規範は Official Terminology v1.0.1 です。本リポジトリ内のノートではありません。
-- `docs/` は、手元の定義 Markdown を置く場所です。ファイルを追加するまでは、上記 Zenodo の PDF を正本とします。
-
-次回以降の改訂から、区切りのよい時点で GitHub Release を作成し、Zenodo の GitHub 連携で新しいバージョンとしてアーカイブします。v2.0 と同じ内容の Release は作りません。既存の DOI と重複させないためです。
+区切りのよい時点で GitHub Release を作成し、Zenodo の新しいバージョンとしてアーカイブします。既存の DOI と重複する同一内容の Release は作成しません。
 
 ## ライセンス
 
@@ -22,13 +20,16 @@ CMAは診断・治療・スコアリングを目的としない非診断的構�
 
 本リポジトリの内容を引用する場合は、GitHub 上の「Cite this repository」ボタン、または Zenodo の DOI をご利用ください。
 
-正本の現行版は以下です。
-
-Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition v2.0*. Zenodo. https://doi.org/10.5281/zenodo.21876469
-
-用語規範は以下です。
-
-Nakamura, T. (2026). *CMA 5 Core Layers: Official Terminology and Interpretive Notes* (Version 1.0.1). Zenodo. https://doi.org/10.5281/zenodo.22205874
+- **Concept DOI（全バージョン共通）**: https://doi.org/10.5281/zenodo.21876468
+- **最新定義ソース（v2.1.1 / Zenodo DOI 発行待ち）**:
+  Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition* (Version 2.1.1). [docs/CMA_Theory_Definition_v2.1.1.md](docs/CMA_Theory_Definition_v2.1.1.md)
+- **正本定義（Zenodo 公開版 v2.1 / v2.0）**:
+  - Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition v2.1*. Zenodo. https://doi.org/10.5281/zenodo.24218373
+  - Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition v2.0*. Zenodo. https://doi.org/10.5281/zenodo.21876469
+- **用語規範**:
+  Nakamura, T. (2026). *CMA 5 Core Layers: Official Terminology and Interpretive Notes* (Version 1.0.1). Zenodo. https://doi.org/10.5281/zenodo.22205874
+- **方法論・研究アーキテクチャ**:
+  Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Research Architecture* (Version 2.1). Zenodo. https://doi.org/10.5281/zenodo.22052937
 
 ## 関連
 
