@@ -3,7 +3,7 @@
 
 **Author:** Tatsuki Nakamura（中村達希）  
 **Date:** 2026-11-23  
-**DOI (v2.1.1):** Pending New Version DOI (Zenodo)  
+**DOI (v2.1.1):** https://doi.org/10.5281/zenodo.24737914（公開日: 2026-12-02）  
 **Previous Version DOI (v2.1):** https://doi.org/10.5281/zenodo.24218373  
 **Concept DOI (All Versions):** https://doi.org/10.5281/zenodo.21876468  
 **ORCID:** 0009-0004-9696-7896  

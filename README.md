@@ -6,8 +6,8 @@ CMAは診断・治療・スコアリングを目的としない非診断的構�
 
 ## 内容
 
-- `docs/CMA_Theory_Definition_v2.1.1.md`: Theory Definition Version 2.1.1（2026-11-23）の最新定義ソース Markdown です（Zenodo DOI 発行待ち）。
-- 引用可能な Zenodo 固定済みの正本 PDF は Theory Definition v2.1（DOI: `10.5281/zenodo.24218373`）および v2.0（DOI: `10.5281/zenodo.21876469`）です。
+- `docs/CMA_Theory_Definition_v2.1.1.md`: Theory Definition Version 2.1.1（基準日: 2026-11-23 / Zenodo 公開日: 2026-12-02 / DOI: `10.5281/zenodo.24737914`）の最新定義ソース Markdown です。
+- 引用可能な Zenodo 固定済みの正本 PDF は現行正本 Theory Definition v2.1.1（DOI: `10.5281/zenodo.24737914`、公開日: 2026-12-02）、前版 v2.1（DOI: `10.5281/zenodo.24218373`）および v2.0（DOI: `10.5281/zenodo.21876469`）です。
 - 用語規範は Official Terminology v1.0.1（DOI: `10.5281/zenodo.22205874`）、方法論参照は Research Architecture V2.1（DOI: `10.5281/zenodo.22052937`）です。
 
 区切りのよい時点で GitHub Release を作成し、Zenodo の新しいバージョンとしてアーカイブします。既存の DOI と重複する同一内容の Release は作成しません。
@@ -21,9 +21,10 @@ CMAは診断・治療・スコアリングを目的としない非診断的構�
 本リポジトリの内容を引用する場合は、GitHub 上の「Cite this repository」ボタン、または Zenodo の DOI をご利用ください。
 
 - **Concept DOI（全バージョン共通）**: https://doi.org/10.5281/zenodo.21876468
-- **最新定義ソース（v2.1.1 / Zenodo DOI 発行待ち）**:
-  Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition* (Version 2.1.1). [docs/CMA_Theory_Definition_v2.1.1.md](docs/CMA_Theory_Definition_v2.1.1.md)
-- **正本定義（Zenodo 公開版 v2.1 / v2.0）**:
+- **最新定義ソース（v2.1.1 / Zenodo 公開済み）**:
+  Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition* (Version 2.1.1). [docs/CMA_Theory_Definition_v2.1.1.md](docs/CMA_Theory_Definition_v2.1.1.md)（DOI: https://doi.org/10.5281/zenodo.24737914）
+- **正本定義（Zenodo 公開版 v2.1.1［現行正本］ / v2.1 / v2.0）**:
+  - Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition v2.1.1*. Zenodo. https://doi.org/10.5281/zenodo.24737914（公開日: 2026-12-02）
   - Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition v2.1*. Zenodo. https://doi.org/10.5281/zenodo.24218373
   - Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition v2.0*. Zenodo. https://doi.org/10.5281/zenodo.21876469
 - **用語規範**:

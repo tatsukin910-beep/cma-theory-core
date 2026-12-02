@@ -2,10 +2,11 @@
 
 このフォルダには、正本の Markdown を置きます。
 
-現在、手元の最新定義ソースとして `CMA_Theory_Definition_v2.1.1.md`（Version 2.1.1、2026-11-23、Zenodo DOI 発行待ち）を配置しています。  
+現在、最新定義ソースとして `CMA_Theory_Definition_v2.1.1.md`（Version 2.1.1、基準日 2026-11-23、Zenodo 公開日 2026-12-02、DOI: `10.5281/zenodo.24737914`）を配置しています。  
 DOI が付与された引用可能な Zenodo 固定済みの正本は以下の通りです。
 
 - **Concept DOI（全バージョン共通）**: [10.5281/zenodo.21876468](https://doi.org/10.5281/zenodo.21876468)
+- **Theory Definition v2.1.1（現行正本）**: [10.5281/zenodo.24737914](https://doi.org/10.5281/zenodo.24737914)（公開日 2026-12-02、CC BY 4.0）
 - **Theory Definition v2.1**: [10.5281/zenodo.24218373](https://doi.org/10.5281/zenodo.24218373)（公開日 2026-11-14、CC BY 4.0）
 - **Theory Definition v2.0**: [10.5281/zenodo.21876469](https://doi.org/10.5281/zenodo.21876469)（公開日 2026-08-10、CC BY 4.0）
 - **Official Terminology v1.0.1**: [10.5281/zenodo.22205874](https://doi.org/10.5281/zenodo.22205874)
@@ -13,7 +14,7 @@ DOI が付与された引用可能な Zenodo 固定済みの正本は以下の�
 
 配置ファイル一覧:
 
-- [CMA_Theory_Definition_v2.1.1.md](./CMA_Theory_Definition_v2.1.1.md) — 最新定義ソース（Version 2.1.1 / Zenodo DOI 発行待ち）
+- [CMA_Theory_Definition_v2.1.1.md](./CMA_Theory_Definition_v2.1.1.md) — 現行正本ソース（Version 2.1.1 / DOI: [10.5281/zenodo.24737914](https://doi.org/10.5281/zenodo.24737914) / 公開日 2026-12-02）
 - `terminology_core_layers.md` — 5層を中心とした用語ノート（配置予定）
 
 中村達希｜当事者研究者  
