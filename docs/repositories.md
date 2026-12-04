@@ -17,3 +17,29 @@
 | cma-visualizer- | 旧版寄り | 可視化系の旧版・プロトタイプ |
 | cma-os | 旧版寄り | OS系の旧版・プロトタイプ |
 | live-timestamp-terminal | 研究外 | ユーティリティPWA |
+
+---
+
+## ローカル作業コマンド（PowerShell `$PROFILE`）
+
+作業ディレクトリへの移動と状態確認を効率化するため、PowerShell プロファイル（`$PROFILE`）に以下のコマンドを登録している。
+
+### 登録済みリポジトリ移動コマンド
+| コマンド | 移動先パス | 実行内容 |
+| --- | --- | --- |
+| `cma` | `C:\Users\tatsu\.gemini\antigravity\scratch\cma-theory-core` | ディレクトリ移動 ＋ `gcheck` |
+| `site` | `C:\Users\tatsu\.gemini\antigravity\scratch\tatsuki-nakamura` | ディレクトリ移動 ＋ `gcheck` |
+| `gapi` | `C:\Users\tatsu\.gemini\antigravity\scratch\gemini-interactions-api` | ディレクトリ移動 ＋ `gcheck` |
+
+### `gcheck` 関数（Git管理 / ローカル検証フォルダ両対応）
+```powershell
+function gcheck {
+    if (Test-Path .git) {
+        git status -s
+        git diff --stat
+    } else {
+        Write-Host "[ローカル検証フォルダ - Git未管理]" -ForegroundColor Cyan
+        Get-ChildItem -Name
+    }
+}
+```
