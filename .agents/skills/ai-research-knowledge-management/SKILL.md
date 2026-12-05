@@ -13,7 +13,7 @@ lifecycle: active
 # AI連携・デスクトップ自律研究開発スキル (AI Research & Knowledge Management)
 
 - **Version**: 2.5
-- **更新日**: 2026-12-02
+- **更新日**: 2026-12-05
 - **対象環境**: Windows デスクトップワークステーション（Googleデスクトップ開発スタック ＋ GitHub ＋ X）
 - **基本方針**: **「第1の柱：Gemini ＋ Gemini Notebook（思考・理論の司令塔）」** と **「第2の柱：Google Antigravity ＋ GitHub（実装・検証・GitHub管理）」** の2本柱体制を中枢とする。一次資料を正本とし、リポジトリおよび GitHub への書き込みは Antigravity 経由のみに一本化（単一書き込み原則）する。X（`@tatsu97910` / Subscriptions / X Radar）は対外発信・支援者共有およびトレンド素材の観測チャネルとしてのみ運用し、外部AIへのタスク委譲・リポジトリ連携は行わない。
 
@@ -73,7 +73,7 @@ lifecycle: active
 1. **単一書き込み原則（Single-Writer Principle）**: リポジトリおよび GitHub への書き込み（ファイル作成・編集・マージ・コミット・プッシュ）は、必ず **Antigravity 経由のみに一本化**する。他のAIや別セッションからの直接書き込みを禁止し、競合や履歴汚染を防ぐ。
 2. **コミット前差分確認（Mandatory Diff Review）**: ファイル編集後は自動コミット・自動プッシュせず、必ず `git status` と `git diff` を提示して人間の確認・承認をとる。
 3. **ソース汚染防止（Source Isolation）**: API 照会時は `cma-google-ai-source-sets/references/gemini-api-handoff.md` に従い、`Source set A〜G` から**1つだけ**を指定する。`CMA/` ツリー全体の丸ごと投入や `99_ARCHIVE` の混入を禁止する。
-4. **一次資料と解釈の分離**: 事実（原文）、解釈、仮説（CMA枠組み）を厳格に分けて記録する。正本は `Theory Definition v2.1.1`（Zenodo 固定済み v2.1 DOI: `10.5281/zenodo.24218373`、v2.1.1 自体の DOI は Zenodo New Version 公開後に付与・記載）および GitHub で一元管理する。
+4. **一次資料と解釈の分離**: 事実（原文）、解釈、仮説（CMA枠組み）を厳格に分けて記録する。正本は `Theory Definition v2.1.1`（DOI: `10.5281/zenodo.24737914`）および GitHub で一元管理する。
 5. **CMA 境界監査の徹底**:
    - **非診断性**: CMA を医学的診断・治療・評価尺度として扱わない。
    - **Experience ≠ Theory**: N=1 の個人経験を理論全体の普遍的証明として扱わない。
@@ -96,7 +96,7 @@ Windows ローカル環境（Node.js / `@google/genai` SDK / Google AI Studio）
   * **API経由の一次資料照会・検証**: Windows ローカル環境（Node.js / `@google/genai` SDK / Google AI Studio）から Gemini API に接続し、`# Gemini API handoff` 形式で `Source set A〜G` を1つだけ指定して一次資料照会・定義整合チェックを実行する。
   * **Source set の単一指定**: A〜G のいずれか1つだけを指定する（定義確認は原則 `A`）。
   * **Question の構造**: いきなり抽象的な定義を問わず、**「状況を先に一文置いてから、一つの区別や確認を聞く」**形式に絞る。
-  * **Constraints の厳守**: `Theory Definition v2.1.1（Zenodo 固定済み v2.1 DOI: 10.5281/zenodo.24218373）を正本とする`、`Experience ≠ Theory`、`旧版やアーカイブは参照しない`、`数字やDOIはソースにあるものだけ使う` を毎回明示する。
+  * **Constraints の厳守**: `Theory Definition v2.1.1（DOI: 10.5281/zenodo.24737914）を正本とする`、`Experience ≠ Theory`、`旧版やアーカイブは参照しない`、`数字やDOIはソースにあるものだけ使う` を毎回明示する。
   * **APIコスト・トークン最適化**:
     * ツール定義は一度に全投入せず `defer_loading`（遅延読み込み）を活用する。
     * 固定の理論規範・システム指示（`Theory Definition v2.1.1` / 4,096トークン以上）はプロンプトの最先頭に配置してコンテキストキャッシュを有効化し、2回目以降のAPI呼び出しコストを削減する。

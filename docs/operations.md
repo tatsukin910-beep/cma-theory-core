@@ -1,6 +1,6 @@
 # 運用ルール (Version 2.5)
 
-更新日: 2026-12-04  
+更新日: 2026-12-05  
 対象環境: Windows デスクトップワークステーション（Googleデスクトップ開発スタック ＋ GitHub ＋ X）  
 基本方針: **「第1の柱：Gemini ＋ Gemini Notebook（思考・理論の司令塔）」** と **「第2の柱：Google Antigravity ＋ GitHub（実装・検証・GitHub管理）」** の2本柱体制を中枢とする。一次資料を正本とし、リポジトリおよび GitHub への書き込みは Antigravity 経由のみに一本化（単一書き込み原則）する。X（`@tatsu97910` / Subscriptions / X Radar）は対外発信・支援者共有およびトレンド素材の観測チャネルとしてのみ運用し、外部AIへのタスク委譲・リポジトリ連携は行わない。
 
@@ -73,7 +73,7 @@
 - **単一書き込み原則（Single-Writer Principle）**: リポジトリおよび GitHub への書き込み（ファイル作成・編集・マージ・コミット・プッシュ）は必ず **Antigravity 経由のみに一本化**する。他のAIや別セッションからの直接書き込み・競合を禁止する。
 - **コミット前差分確認（Mandatory Diff Review）**: 編集後は自動コミット・プッシュせず、必ず `git status` と `git diff` を提示して人間の確認をとる（AI任せにしない）。
 - **ソース汚染防止（Source Isolation）**: API 照会時は [gemini-api-handoff.md](../.agents/skills/cma-google-ai-source-sets/references/gemini-api-handoff.md) に従い、`Source set A〜G` から**1つだけ**を指定する。
-- **正本の遵守と一次資料・解釈の分離**: CMA理論の正本は `Theory Definition v2.1.1`（Zenodo 固定済み v2.1 DOI: `10.5281/zenodo.24218373`、v2.1.1 自体の DOI は Zenodo New Version 公開後に付与・記載）。事実（原文）、著者の解釈、自身の仮説（CMA枠組み）を分けて記録し、混同させない。
+- **正本の遵守と一次資料・解釈の分離**: CMA理論の正本は `Theory Definition v2.1.1`（DOI: `10.5281/zenodo.24737914`）。事実（原文）、著者の解釈、自身の仮説（CMA枠組み）を分けて記録し、混同させない。
 - **支援者への誠実さ**: X（Subscriptions 含む）での発信は、完成品だけでなく「AIとどう思考したか」「理論がどうアップデートされたか」というプロセスそのものを価値として提供する。
 - **Working Treeの保全**: 1指示＝1目的＝1コミットを原則とし、作業完了時に `git status` で余計な変更が残らないように整える。
 
@@ -93,7 +93,7 @@ Windows ローカル環境（Node.js / `@google/genai` SDK / Google AI Studio）
 （ここに聴きたいことを書く。状況を先に一文置いてから、一つの区別や確認を聞く）
 
 **Constraints**:
-- Theory Definition v2.1.1（Zenodo 固定済み v2.1 DOI: 10.5281/zenodo.24218373）を正本とする
+- Theory Definition v2.1.1（DOI: 10.5281/zenodo.24737914）を正本とする
 - Experience ≠ Theory
 - 旧版やアーカイブは参照しない
 - 数字やDOIはソースにあるものだけ使う
@@ -107,7 +107,7 @@ Windows ローカル環境（Node.js / `@google/genai` SDK / Google AI Studio）
 - **SDK統一と認証情報管理**: 公式 `@google/genai` SDK のみを使用し、旧SDK（`@google/generative-ai`）は使用しない。APIキーは環境変数（`GEMINI_API_KEY`）で管理し、ソースコードやドキュメントへ直書きしない。
 - **Source set の単一指定**: 目的に応じて A〜G から1つだけを指定し、`99_ARCHIVE` や未整理フォルダの混入を防ぐ（例：定義確認は原則 `A`）。
 - **Question の構造**: いきなり抽象的な定義を問うのではなく、**「状況を先に一文置いてから、一つの区別や確認を聞く」**形式に絞る。
-- **Constraints の厳守**: `Theory Definition v2.1.1`（Zenodo 固定済み v2.1 DOI: `10.5281/zenodo.24218373`）正本固定、`Experience ≠ Theory`、旧版・アーカイブ参照禁止、ソース記載外の数字・DOI捏造禁止を毎回明示する。
+- **Constraints の厳守**: `Theory Definition v2.1.1`（DOI: `10.5281/zenodo.24737914`）正本固定、`Experience ≠ Theory`、旧版・アーカイブ参照禁止、ソース記載外の数字・DOI捏造禁止を毎回明示する。
 - **APIコスト・トークン最適化**:
   - ツール定義は一度に全投入せず `defer_loading`（遅延読み込み）を活用する。
   - 固定の理論規範・システム指示（`Theory Definition v2.1.1` / 4,096トークン以上）はプロンプトの最先頭に配置してコンテキストキャッシュを有効化し、2回目以降のAPI呼び出しコストを削減する。
