@@ -1,6 +1,6 @@
 # 関連リポジトリ一覧
 
-運用ルールは [operations.md](operations.md) を参照。正本は Zenodo の Theory Definition v2.0（DOI: [10.5281/zenodo.21876469](https://doi.org/10.5281/zenodo.21876469)）。
+運用ルールは [operations.md](operations.md) を参照。正本は Zenodo の Theory Definition v2.1.1（DOI: [10.5281/zenodo.24737914](https://doi.org/10.5281/zenodo.24737914)）。
 
 位置づけ：現行／現行寄り／旧版寄り／研究外
 
@@ -9,7 +9,7 @@
 | cma-theory-core | 現行 | 正本履歴ハブ（中心） |
 | cma-os-v2 | 現行寄り | 証拠記録PWA |
 | cma-cognitive-field | 現行寄り | 5層可視化 |
-| tatsuki-nakamura | 現行寄り | 研究サイト下書き（ドメイン未接続） |
+| tatsuki-nakamura | 現行寄り | 公式研究サイト本番（`https://tatsuki-nakamura.com/` / Astro + Cloudflare Workers 稼働中） |
 | cma-perception-field-react | 旧版寄り | 可視化プロトタイプ |
 | cma-perception-field | 旧版寄り | 可視化プロトタイプ |
 | cma-matrix-cylinder | 旧版寄り | 可視化プロトタイプ |
