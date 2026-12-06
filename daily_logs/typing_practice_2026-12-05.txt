@@ -1,0 +1,11 @@
+[Date: 2026-12-05 | Target: 250-320 chars | Actual: 305 chars]
+
+Social welfare systems require rigorous structural analysis to trace why institutional non-response persists across administrative layers. Within academic research, the CMA non-diagnostic approach examines these external dynamics without labeling individuals, offering clear evidence for equitable reform.
+
+【日本語訳】
+社会福祉制度において、行政の階層をまたいでなぜ制度的無応答が続くのかを辿るには、厳密な構造分析が必要です。学術研究において、CMAの非診断的アプローチは個人にレッテルを貼ることなくこうした外的力学を検証し、公平な改革に向けた明確な根拠を示します。
+
+【重要単語】
+1. institutional non-response (名詞句): 制度的無応答
+2. non-diagnostic approach (名詞句): 非診断的アプローチ
+3. equitable reform (名詞句): 公平な改革

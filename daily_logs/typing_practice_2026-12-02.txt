@@ -1,0 +1,11 @@
+[Date: 2026-12-02 | Target: 250-320 chars | Actual: 304 chars]
+
+Social welfare studies gain deeper clarity when structural analysis examines how institutional rules and resource distribution shape everyday barriers. Through the CMA non-diagnostic approach, academic research maps these systemic conditions without treating human struggles as mere individual disorders.
+
+【日本語訳】
+構造分析によって制度上のルールや資源配分が日々の障壁をどのように形作っているかを調べることで、社会福祉研究はより深い明晰さを得ます。CMAの非診断的アプローチを通じて、学術研究は人間の苦境を単なる個人の障害として扱うことなく、こうした構造的・制度的条件を可視化します。
+
+【重要単語】
+1. resource distribution (名詞句): 資源配分
+2. systemic conditions (名詞句): 制度的・構造的条件
+3. non-diagnostic approach (名詞句): 非診断的アプローチ（診断名に頼らず構造を捉える手法）

@@ -1,0 +1,11 @@
+[Date: 2026-11-30 | Target: 250-320 chars | Actual: 311 chars]
+
+In social welfare research, structural analysis helps scholars look beyond personal deficits and trace how rules, access, and institutional non-responsiveness affect communities. Using the CMA non-diagnostic approach, academic studies clarify systemic gaps without reducing lived experiences to clinical labels.
+
+【日本語訳】
+社会福祉研究において、構造分析は研究者が個人の欠如という視点を超え、制度やアクセス、そして制度的無応答が地域社会にどのような影響を与えるかをたどる助けとなります。CMAの非診断的アプローチを用いることで、学術研究は当事者の生きた経験を臨床的なラベルへと還元することなく、制度上の隙間を明らかにします。
+
+【重要単語】
+1. institutional non-responsiveness (名詞句): 制度的無応答
+2. systemic gap (名詞句): 制度上・構造上の隙間（ギャップ）
+3. clinical label (名詞句): 臨床的なラベル（診断名による分類）
