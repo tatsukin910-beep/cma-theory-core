@@ -4,10 +4,19 @@ Complex Multilayered Abuse (CMA) の正本定義文書および関連用語を�
 
 CMAは診断・治療・スコアリングを目的としない非診断的構造記述ツールです。本リポジトリは、定義の改訂履歴を透明に保持し、研究上の検証可能性を確保することを目的とします。
 
+## 公式リンク
+
+- **Official Portal**: https://tatsuki-nakamura.com/
+- **Framework**: https://tatsuki-nakamura.com/framework/
+- **Research Archive**: https://tatsuki-nakamura.com/research/
+- **About**: https://tatsuki-nakamura.com/about/
+- **ORCID**: https://orcid.org/0009-0004-9696-7896
+- **Google Developer Profile**: https://g.dev/tatsukinakamura
+
 ## 内容
 
-- `docs/CMA_Theory_Definition_v2.1.1.md`: Theory Definition Version 2.1.1（基準日: 2026-11-23 / Zenodo 公開日: 2026-12-02 / DOI: `10.5281/zenodo.24737914`）の最新定義ソース Markdown です。
-- 引用可能な Zenodo 固定済みの正本 PDF は現行正本 Theory Definition v2.1.1（DOI: `10.5281/zenodo.24737914`、公開日: 2026-12-02）、前版 v2.1（DOI: `10.5281/zenodo.24218373`）および v2.0（DOI: `10.5281/zenodo.21876469`）です。
+- `docs/CMA_Theory_Definition_v2.1.1.md`: **Complex Multilayered Abuse (CMA) Theory Definition Version 2.1.1**（現行正本 / 基準日: 2026-11-23 / Zenodo 公開日: 2026-12-02 / DOI: `10.5281/zenodo.24737914`）の最新定義ソース Markdown です。第5層の正式名称は「身体・記憶の断片化（Somatic & Memory Fragmentation）」です。
+- 引用可能な Zenodo 固定済みの正本 PDF は、現行正本 Theory Definition v2.1.1（DOI: `10.5281/zenodo.24737914`、公開日: 2026-12-02）、および改訂履歴・参照版としての前版 v2.1（DOI: `10.5281/zenodo.24218373`）・初版 v2.0（DOI: `10.5281/zenodo.21876469`）です。
 - 用語規範は Official Terminology v1.0.1（DOI: `10.5281/zenodo.22205874`）、方法論参照は Research Architecture V2.1（DOI: `10.5281/zenodo.22052937`）です。
 
 区切りのよい時点で GitHub Release を作成し、Zenodo の新しいバージョンとしてアーカイブします。既存の DOI と重複する同一内容の Release は作成しません。
@@ -23,10 +32,10 @@ CMAは診断・治療・スコアリングを目的としない非診断的構�
 - **Concept DOI（全バージョン共通）**: https://doi.org/10.5281/zenodo.21876468
 - **最新定義ソース（v2.1.1 / Zenodo 公開済み）**:
   Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition* (Version 2.1.1). [docs/CMA_Theory_Definition_v2.1.1.md](docs/CMA_Theory_Definition_v2.1.1.md)（DOI: https://doi.org/10.5281/zenodo.24737914）
-- **正本定義（Zenodo 公開版 v2.1.1［現行正本］ / v2.1 / v2.0）**:
-  - Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition v2.1.1*. Zenodo. https://doi.org/10.5281/zenodo.24737914（公開日: 2026-12-02）
-  - Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition v2.1*. Zenodo. https://doi.org/10.5281/zenodo.24218373
-  - Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition v2.0*. Zenodo. https://doi.org/10.5281/zenodo.21876469
+- **正本定義（Zenodo 公開版）**:
+  - **現行正本（v2.1.1）**: Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition* (Version 2.1.1). Zenodo. https://doi.org/10.5281/zenodo.24737914（公開日: 2026-12-02）
+  - **前版・参照版（v2.1）**: Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition v2.1*. Zenodo. https://doi.org/10.5281/zenodo.24218373
+  - **初版・参照版（v2.0）**: Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Theory Definition v2.0*. Zenodo. https://doi.org/10.5281/zenodo.21876469
 - **用語規範**:
   Nakamura, T. (2026). *CMA 5 Core Layers: Official Terminology and Interpretive Notes* (Version 1.0.1). Zenodo. https://doi.org/10.5281/zenodo.22205874
 - **方法論・研究アーキテクチャ**:
@@ -34,7 +43,6 @@ CMAは診断・治療・スコアリングを目的としない非診断的構�
 
 ## 関連
 
-- 公式サイト：https://tatsuki-nakamura.com
 - X：[@tatsu97910](https://x.com/tatsu97910)
 - [運用ルールと関連リポジトリの監理（Issue #1）](https://github.com/tatsukin910-beep/cma-theory-core/issues/1)
 - [関連リポジトリ一覧](docs/repositories.md)
