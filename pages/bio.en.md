@@ -4,7 +4,7 @@ description: "Profile and research architecture of Tatsuki Nakamura, independent
 lang: "en"
 orcid: "0009-0004-9696-7896"
 canonical: "https://tatsuki-nakamura.com/bio.en"
-last_updated: "2026-11-10"
+last_updated: "2026-12-09"
 ---
 
 # Tatsuki Nakamura / 中村 達希
@@ -12,7 +12,7 @@ last_updated: "2026-11-10"
 **Independent Lived-Experience Researcher**  
 *Complex Multilayered Abuse (CMA) Framework Developer*  
 Location: Shiga, Japan  
-Official Website: [https://tatsuki-nakamura.com](https://tatsuki-nakamura.com)  
+Official Website: [https://tatsuki-nakamura.com/](https://tatsuki-nakamura.com/)  
 Contact: [contact@tatsuki-nakamura.com](mailto:contact@tatsuki-nakamura.com)
 
 ---
@@ -28,13 +28,13 @@ He developed the **Complex Multilayered Abuse (CMA)** framework—a non-diagnost
 ## 2. Research Focus & Theoretical Architecture
 
 ### Complex Multilayered Abuse (CMA) Framework
-The CMA framework moves beyond individual psychopathology, medical diagnostics, or subjective narratives of distress. Instead, it systematically models the progressive structural capture of victims across five interrelated layers:
+The CMA framework moves beyond individual psychopathology, medical diagnostics, or subjective narratives of distress. Instead, it systematically models the structural capture of victims across five interrelated analytical layers (comprising four environmental/relational/institutional maintenance layers and one consequence layer):
 
-1. **Isolation & Information Deprivation (Layer 1):** Physical and epistemic severance from outside benchmarks.
-2. **Structural Dependence & Economic Binding (Layer 2):** Institutional or financial lock-in preventing autonomous disengagement.
-3. **Normalization & Systematic Gaslighting (Layer 3):** Cognitive distortion where abusive dynamics are reframed as necessary care, discipline, or mutual consensus.
-4. **Institutional Non-Responsiveness (Layer 4):** Administrative blind spots, jurisdictional gaps, and structural inaction from formal welfare and legal systems.
-5. **Embodiment & Sensory/Memory Fragmentation (Layer 5):** Somatization, autonomic dysregulation, and chronified survival reflexes.
+1. **Isolation & Information Blockade (Layer 01):** Environmental/relational maintenance layer involving physical and epistemic severance from outside benchmarks.
+2. **Dependency Fixation (Layer 02):** Environmental/relational maintenance layer involving institutional or financial lock-in that restricts autonomous disengagement.
+3. **Normalization & Gaslighting (Layer 03):** Environmental/relational maintenance layer involving cognitive distortion where abusive dynamics are reframed as necessary care, discipline, or mutual consensus.
+4. **Institutional Non-Responsiveness (Layer 04):** Institutional maintenance layer involving administrative blind spots, jurisdictional gaps, and structural inaction from formal welfare and legal systems.
+5. **Somatic & Memory Fragmentation (Layer 05):** Consequence/impact layer of sustained structure (distinct from the Layer 01–04 maintenance layers), involving autonomic dysregulation and chronified survival reflexes.
 
 *Registered with the Agency for Cultural Affairs, Government of Japan (Registration No. 41365-1).*
 
@@ -44,9 +44,15 @@ The CMA framework moves beyond individual psychopathology, medical diagnostics, 
 
 All primary foundational manuscripts and research protocols are openly archived with persistent Digital Object Identifiers (DOIs):
 
-* **CMA Theory Definition v2.0**  
+* **CMA Theory Definition v2.1.1 (Current Master Definition)**  
+  *DOI:* [10.5281/zenodo.24737914](https://doi.org/10.5281/zenodo.24737914)  
+  *Current master definition incorporating terminology consistency, hypothesis boundary clarification, and cross-document alignment.*
+* **CMA Theory Definition v2.1 (Previous Reference Version)**  
+  *DOI:* [10.5281/zenodo.24218373](https://doi.org/10.5281/zenodo.24218373)  
+  *Integrative revision incorporating Layer 01–04 vs 05 distinction, three research levels, and terminology lock.*
+* **CMA Theory Definition v2.0 (Baseline Reference Version)**  
   *DOI:* [10.5281/zenodo.21876469](https://doi.org/10.5281/zenodo.21876469)  
-  *Core architectural taxonomy, layer definitions, and non-diagnostic boundaries.*
+  *Reconstructed baseline around 5 Core Layers, non-diagnostic positioning, and N=1 starting point.*
 * **CMA Research Architecture V2.1**  
   *DOI:* [10.5281/zenodo.22052937](https://doi.org/10.5281/zenodo.22052937)  
   *Methodological integration of lived-experience phenomenology and systems analysis.*
@@ -77,6 +83,7 @@ All primary foundational manuscripts and research protocols are openly archived 
 * **GitHub:** [tatsukin910-beep](https://github.com/tatsukin910-beep)
 * **Zenodo Community:** [Tatsuki Nakamura Records](https://zenodo.org/communities/tatsuki-nakamura)
 * **Google Scholar:** [Tatsuki Nakamura Profile](https://scholar.google.com)
+* **Google Developer Profile:** [tatsukinakamura](https://g.dev/tatsukinakamura)
 * **X (Twitter):** [@tatsu97910](https://x.com/tatsu97910)
 * **Note:** [tatsu97910](https://note.com/tatsu97910)
 
@@ -87,5 +94,5 @@ All primary foundational manuscripts and research protocols are openly archived 
 Inquiries regarding academic collaboration, institutional peer review, media interviews, and community pilots can be directed to:
 
 * **Email:** [contact@tatsuki-nakamura.com](mailto:contact@tatsuki-nakamura.com)  
-* **Official Website:** [https://tatsuki-nakamura.com](https://tatsuki-nakamura.com)  
+* **Official Website:** [https://tatsuki-nakamura.com/](https://tatsuki-nakamura.com/)  
 * *Direct messages via official research channels are routinely monitored.*
