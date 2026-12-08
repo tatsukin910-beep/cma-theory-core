@@ -30,7 +30,16 @@ OAuth 2.0 アクセストークンは発行から **1時間** で自動失効す
 2. ターミナル画面に緑色で「`更新完了: %USERPROFILE%\.gemini\config\mcp_config.json`」と表示されたら、任意のキーを押して画面を閉じる。
 3. **Antigravity を一度閉じて再起動** し、新しいトークンを読み込ませる。
 
-※「トークンの取得に失敗しました」と赤字で表示された場合は、ADC ログイン自体の期限切れであるため、PowerShell で `gcloud auth application-default login` を実行してブラウザ認証を行ったあと、再度 `Notebookトークン更新.bat` を実行する。
+### ADC 再ログイン手順（有効期限切れ・`403 Forbidden` 時）
+通常の `gcloud auth application-default login` では `notebook` スコープが不足（またはデフォルトクライアントがブロック）されるため、保存済みの OAuth クライアント JSON（`client_secret_*.json`）と必要スコープを明示して再ログインする：
+
+```powershell
+gcloud auth application-default login `
+  --client-id-file="$env:USERPROFILE\.gemini\config\client_secret_<YOUR_CLIENT_ID>.apps.googleusercontent.com.json" `
+  --scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/notebook"
+```
+
+認証完了後、再度 **`Notebookトークン更新.bat`**（または `update_notebook_token.ps1`）を実行し、**Antigravity を再起動**する。
 
 ## 4. 安全運用・データ保護ルール
 - **正本ノートブックの保護**: 既存の主要ノートブック（`CMA Theory Definition and Research Architecture Framework v2.0`、`赤十字` 等）は原則として **読み取り専用（`list_sources` / `get_source`）** として扱い、エージェントによる無断追加・改変を禁止する。

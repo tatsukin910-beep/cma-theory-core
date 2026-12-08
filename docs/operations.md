@@ -128,6 +128,19 @@ Windows ローカル環境（Node.js / `@google/genai` SDK / Google AI Studio）
 4. **変更内容の最終検証**: ターミナルで `git status` と `git diff` を実行・提示し、意図しない変更がないか人間が精査する。
 5. **コミット・プッシュ（承認と記録）**: 人間側で最終確認した上で、Antigravity 経由でコミットおよびプッシュを実行する。
 
+### Gemini Notebook MCP クイック再接続コマンド（有効期限：1時間）
+`401 Unauthorized` / `403 Forbidden` 発生時は、以下の順で再認証・トークン更新を行い、**Antigravity を再起動**する（詳細：[gemini-notebook-mcp.md](./gemini-notebook-mcp.md)）。
+
+```powershell
+# 1. トークン更新のみ（ADC が有効な場合）
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.gemini\config\update_notebook_token.ps1"
+
+# 2. ADC 自体が切れている／スコープ再認証が必要な場合
+gcloud auth application-default login `
+  --client-id-file="$env:USERPROFILE\.gemini\config\client_secret_<YOUR_CLIENT_ID>.apps.googleusercontent.com.json" `
+  --scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/notebook"
+```
+
 ---
 
 ## 関連スキル・ドキュメント
