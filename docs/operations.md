@@ -72,7 +72,7 @@
 
 - **単一書き込み原則（Single-Writer Principle）**: リポジトリおよび GitHub への書き込み（ファイル作成・編集・マージ・コミット・プッシュ）は必ず **Antigravity 経由のみに一本化**する。他のAIや別セッションからの直接書き込み・競合を禁止する。
 - **コミット前差分確認（Mandatory Diff Review）**: 編集後は自動コミット・プッシュせず、必ず `git status` と `git diff` を提示して人間の確認をとる（AI任せにしない）。
-- **ソース汚染防止（Source Isolation）**: API 照会時は [gemini-api-handoff.md](../.agents/skills/cma-google-ai-source-sets/references/gemini-api-handoff.md) に従い、`Source set A〜G` から**1つだけ**を指定する。
+- **ソース汚染防止（Source Isolation）**: API 照会時は [gemini-api-handoff.md](../.agents/skills/ai-research-knowledge-management/references/gemini-api-handoff.md) に従い、`Source set A〜G` から**1つだけ**を指定する。
 - **正本の遵守と一次資料・解釈の分離**: CMA理論の正本は `Theory Definition v2.1.1`（DOI: `10.5281/zenodo.24737914`）。事実（原文）、著者の解釈、自身の仮説（CMA枠組み）を分けて記録し、混同させない。
 - **支援者への誠実さ**: X（Subscriptions 含む）での発信は、完成品だけでなく「AIとどう思考したか」「理論がどうアップデートされたか」というプロセスそのものを価値として提供する。
 - **Working Treeの保全**: 1指示＝1目的＝1コミットを原則とし、作業完了時に `git status` で余計な変更が残らないように整える。
@@ -81,7 +81,7 @@
 
 ## 5. Gemini API（`@google/genai` SDK）接続・受け渡し標準フォーマット（`# Gemini API handoff`）
 
-Windows ローカル環境（Node.js / `@google/genai` SDK / Google AI Studio）から Gemini API に接続して一次資料照会・定義整合チェックを実行する際は、ソース汚染や定義の逸脱を防ぐため、以下の標準フォーマット（`# Gemini API handoff`）を使用する（正本：[gemini-api-handoff.md](../.agents/skills/cma-google-ai-source-sets/references/gemini-api-handoff.md)）。
+Windows ローカル環境（Node.js / `@google/genai` SDK / Google AI Studio）から Gemini API に接続して一次資料照会・定義整合チェックを実行する際は、ソース汚染や定義の逸脱を防ぐため、以下の標準フォーマット（`# Gemini API handoff`）を使用する（正本：[gemini-api-handoff.md](../.agents/skills/ai-research-knowledge-management/references/gemini-api-handoff.md)）。
 
 ```text
 # Gemini API handoff
@@ -144,9 +144,9 @@ gcloud auth application-default login `
 ---
 
 ## 関連スキル・ドキュメント
-- [cma-google-ai-source-sets](../.agents/skills/cma-google-ai-source-sets/SKILL.md)
-- [Gemini API handoff テンプレート正本](../.agents/skills/cma-google-ai-source-sets/references/gemini-api-handoff.md)
-- [cma-spark](../.agents/skills/cma-spark/SKILL.md)
+- [Source sets (A〜G) 境界定義・Drive構造](../.agents/skills/ai-research-knowledge-management/references/source-sets.md)
+- [Gemini API handoff テンプレート正本](../.agents/skills/ai-research-knowledge-management/references/gemini-api-handoff.md)
+- 日常窓口スキル：`cma-arrangement`（Gemini 側スキル管理／旧 `cma-spark` から移行）
 - [ai-research-knowledge-management](../.agents/skills/ai-research-knowledge-management/SKILL.md)
 - [Gemini Notebook MCP 連携・運用手順](./gemini-notebook-mcp.md)
 - [repositories.md](./repositories.md)
