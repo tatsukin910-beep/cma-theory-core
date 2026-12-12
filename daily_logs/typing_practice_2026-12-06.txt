@@ -1,0 +1,11 @@
+[Date: 2026-12-06 | Target: 250-320 chars | Actual: 300 chars]
+
+Effective social welfare relies on careful structural analysis to uncover how policy gaps shape daily barriers. Through academic research, the CMA non-diagnostic approach maps these institutional conditions without pathologizing individuals, building grounded frameworks for lasting systemic support.
+
+【日本語訳】
+効果的な社会福祉は、制度の隙間がどのように日常の障壁を生み出しているかを明らかにする丁寧な構造分析に支えられています。学術研究を通じて、CMAの非診断的アプローチは個人を病理化することなくこうした制度的条件を可視化し、持続的な制度的支援に向けた確かな枠組みを構築します。
+
+【重要単語】
+1. policy gaps (名詞句): 制度・政策の隙間（制度間で生じる支援の抜け落ち）
+2. pathologize (動詞): 病理化する、病気や障害の問題として扱う
+3. grounded framework (名詞句): 根拠に根ざした枠組み

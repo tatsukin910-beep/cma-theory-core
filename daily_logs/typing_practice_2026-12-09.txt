@@ -1,0 +1,11 @@
+[Date: 2026-12-09 | Target: 250-320 chars | Actual: 283 chars]
+
+Social welfare systems often overlook people caught between rigid eligibility rules. Through structural analysis and academic research, the CMA non-diagnostic approach traces how institutional non-response arises, shifting focus from individual deficits to accountable system design.
+
+【日本語訳】
+社会福祉制度は、硬直した受給要件の狭間に置かれた人々を見落としがちです。構造分析と学術研究を通じて、CMAの非診断的アプローチは制度的無応答がどのように生じるかをたどり、個人の欠陥ではなく説明責任のある制度設計へと焦点を移します。
+
+【重要単語】
+1. eligibility rules (名詞句): 受給要件、資格基準
+2. institutional non-response (名詞句): 制度的無応答（制度が適切な応答や支援を行わない状態）
+3. accountable (形容詞): 説明責任のある、責任を負うべき
