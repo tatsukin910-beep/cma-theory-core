@@ -11,6 +11,7 @@ DOI が付与された引用可能な Zenodo 固定済みの正本は以下の�
 - **Theory Definition v2.0**: [10.5281/zenodo.21876469](https://doi.org/10.5281/zenodo.21876469)（公開日 2026-08-10、CC BY 4.0）
 - **Official Terminology v1.0.1**: [10.5281/zenodo.22205874](https://doi.org/10.5281/zenodo.22205874)
 - **Research Architecture V2.1**: [10.5281/zenodo.22052937](https://doi.org/10.5281/zenodo.22052937)
+- **Research Validation Protocol v1.0（方法論補助 / Level B）**: [10.5281/zenodo.25122758](https://doi.org/10.5281/zenodo.25122758)（公開日 2026-12-12、非診断・非スコア化、CC BY 4.0）
 
 配置ファイル一覧:
 

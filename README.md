@@ -41,6 +41,17 @@ CMAは診断・治療・スコアリングを目的としない非診断的構�
 - **方法論・研究アーキテクチャ**:
   Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Research Architecture* (Version 2.1). Zenodo. https://doi.org/10.5281/zenodo.22052937
 
+### CMA Research Validation Protocol v1.0 (Methodological Supplement)
+
+- **Citation (APA 7th):** Nakamura, T. (2026). *Complex Multilayered Abuse (CMA) Research Validation Protocol v1.0: Operational Definitions, Coding Manual, Falsification Criteria, and Internal Audit Records* (Version v1.0). Zenodo. [https://doi.org/10.5281/zenodo.25122758](https://doi.org/10.5281/zenodo.25122758)
+- **DOI:** `10.5281/zenodo.25122758`
+- **Published Date:** 2026-12-12
+- **Archive Contents:** `docs/validation/` (7 files) and `docs/audits/CMA_Week01_Theoretical_Consistency_Audit_v1.0.md` (1 file)
+- **Scope & Boundaries:**
+  - Status: Level B — Operationalization (Empirical validation [Level C]: Not established)
+  - Non-diagnostic and non-scoring structural analysis framework
+  - Independent methodological supplement (`CMA Theory Definition v2.1.1` [DOI: `10.5281/zenodo.24737914`] remains unchanged)
+
 ## 関連
 
 - X：[@tatsu97910](https://x.com/tatsu97910)
