@@ -1,134 +1,138 @@
-# 運用ルール (Version 2.5)
+# 運用ルール (Version 2.6)
 
-更新日: 2026-12-05  
-対象環境: Windows デスクトップワークステーション（Googleデスクトップ開発スタック ＋ GitHub ＋ X）  
-基本方針: **「第1の柱：Gemini ＋ Gemini Notebook（思考・理論の司令塔）」** と **「第2の柱：Google Antigravity ＋ GitHub（実装・検証・GitHub管理）」** の2本柱体制を中枢とする。一次資料を正本とし、リポジトリおよび GitHub への書き込みは Antigravity 経由のみに一本化（単一書き込み原則）する。X（`@tatsu97910` / Subscriptions / X Radar）は対外発信・支援者共有およびトレンド素材の観測チャネルとしてのみ運用し、外部AIへのタスク委譲・リポジトリ連携は行わない。
+- **更新日**: 2026-12-13
+- **対象環境**: Windows デスクトップワークステーション（Googleデスクトップ開発スタック ＋ GitHub ＋ X / note）
+- **基本構成**: 本運用ルールは、**恒久的な研究・運用原則（第1〜3節・第6〜7節）** と **環境依存の運用設定（第4〜5節）** を明確に分離して管理する。
 
 ---
 
-## 1. 全体アーキテクチャ（Gemini ＋ Antigravity 2本柱体制）
+## 1. 基本方針：Gemini ＋ Antigravity の2本柱体制（恒久原則）
 
-デスクトップ上で **第1の柱（Gemini ＋ Gemini Notebook）** と **第2の柱（Google Antigravity ＋ GitHub）** を中枢とし、Google AI Studio / Gemini API（一次資料照会）、Google Cloud / gcloud CLI（デプロイ）、および X（対外発信・観測チャネル）が連動するサイクル。
+複数の対話AIへ開発・リポジトリ操作・設計タスクを分散させると、同一ファイルへの二重コミットや定義のズレが発生する。これを防ぐため、運用中枢は以下の**2本柱**に一本化する。
 
 ```text
 [ 対外発信・観測チャネル ]
-   X（@tatsu97910 / Subscriptions / X Radar）
-   （対外発信・支援者共有、トレンド素材の観測：X Radar → Gemini 最短3ステップ）
-     ↓（観測素材・サブスクでの問いかけ）
-[ 第1の柱：思考・理論の司令塔 ＆ 知識参照基盤（Gemini ＋ Gemini Notebook） ]
-   Gemini（思考整理・CMA 5層/非診断性/Experience≠Theory 境界監査・# Gemini API handoff ＆ 実装指示書作成 ※ファイル直接編集は行わない）
-     ↕（一次資料照会：Source set A〜G 指定）
-   Gemini Notebook (NotebookLM) / Google Drive / Google AI Studio / ローカル Gemini API (Node.js / @google/genai SDK)
-     ↓（明確な実装指示書 / Issue 仕様）
-[ 第2の柱：実装・検証・GitHub管理（Google Antigravity ＋ GitHub / 単一書き込み窓口） ]
-   Google Antigravity（唯一の実働エージェント：Neon＝計画・設計 / Hydrogen＝ローカルファイル編集・git diff 確認・テスト実行・コミット＆プッシュ）
-     ↕
-   GitHub (tatsukin910-beep)（すべての理論文書、サイトコード、JSON-LDの変更履歴・バージョン管理の中枢）
+  X（@tatsu97910 / Subscriptions / X Radar） / note（tatsu97910）
+  ※対外発信・支援者共有・反応観測のみ（AIによるリポジトリ操作や設計タスクは行わない）
+    ↓（観測素材・問いかけ）
+[ 第1の柱：思考・理論の司令塔・正本管理（Gemini ＋ Gemini Notebook） ]
+  Gemini（思考整理、CMA理論・境界監査、Google Drive 一次資料照会、# Gemini API handoff ＆ 実装指示書作成）
+    ↕（一次資料照会：Source set A〜G 単一指定 / 任意・本人許可時のみ独立監査AIへ抜粋渡し）
+  Gemini Notebook (NotebookLM) / Google Drive / Google AI Studio / Gemini API (@google/genai)
+    ↓（明確な実装指示書 / Issue 仕様）
+[ 第2の柱：デスクトップ自律開発・GitHub管理（Google Antigravity ＋ GitHub / 単一書き込み窓口） ]
+  Google Antigravity（唯一の実働エージェント：Neon＝計画 / Hydrogen＝編集・テスト・git diff 確認・コミット＆プッシュ）
+    ↕
+  GitHub (tatsukin910-beep)（cma-theory-core / tatsuki-nakamura 等の唯一のリポジトリ管理中枢）
+    ↓
 [ インフラ・デプロイ ]
-   Google Cloud / gcloud CLI (cmd)（デスクトップからクラウドへ同期・公開）
+  Google Cloud / gcloud CLI（Cloudflare Workers 連携含む）
 ```
 
----
+### 2本柱の責務
 
-## 2. 2本柱と各ツールの役割・責任範囲
+1. **第1の柱：Gemini（思考・理論の司令塔・正本管理）**
+   - 担当：思考の整理、CMA理論（5層構造・第5層「身体・記憶の断片化」・非診断性・*Experience ≠ Theory*・順方向／逆方向双方の Level B 仮説境界）の監査、Google Drive および Gemini Notebook（NotebookLM）からの一次資料照会、`# Gemini API handoff` 指示書および Antigravity 向け実装指示書の作成。
+   - 特徴：ローカルファイルの直接書き換えは行わず、設計と指示出しに専念する。
 
-### 1. 第1の柱：Gemini ＋ Gemini Notebook (NotebookLM)（思考・理論の司令塔 ＆ 知識参照基盤）
-- **役割**: 思考整理、CMA理論の整合性・境界監査、一次資料照会、API受け渡し指示書および Antigravity 向け実装指示書の設計（**ファイルの直接編集は行わない**）。
-- **担当業務**:
-  - 思考整理および CMA理論（5層構造・非診断性・*Experience ≠ Theory*）の境界監査。
-  - Google Drive および **Gemini Notebook（NotebookLM）** からの一次資料照会。
-  - Windows ローカル環境（Node.js / `@google/genai` SDK）や Google AI Studio に投げるための `# Gemini API handoff` 指示書（`Source set A〜G` 単一指定）の作成。
-  - Antigravity 向けの曖昧さのない実装指示書および GitHub Issue 仕様の作成。
+2. **第2の柱：Google Antigravity（デスクトップ自律開発・GitHub管理）**
+   - 担当：Windows ローカル環境（`cma-theory-core` / `tatsuki-nakamura` 等）のファイル編集、差分（`git diff`）確認、テスト実行、GitHub へのコミット＆プッシュ。
+   - 特徴：実際のファイル変更とバージョン管理を一手に担う唯一の実働エージェント。
 
-### 2. 第2の柱：Google Antigravity ＋ GitHub (`tatsukin910-beep`)（実装・検証・GitHub管理）
-- **役割**: ローカル環境での計画立案・ファイル編集、差分確認、テスト実行、GitHub へのコミット＆プッシュを一手に担う**唯一の実働エージェントおよび履歴管理中枢**。
-- **担当業務**:
-  - **Google Antigravity**: **Neon**（計画・設計・変更手順の立案のみ）と **Hydrogen**（コード記述・リポジトリ上のファイル直接編集・バグ修正・テスト実行・`git status` / `git diff` の提示・人間確認後のコミット＆プッシュ）のモデル役割分担に基づき作業を実行する。
-  - **GitHub (`tatsukin910-beep`)**: CMA理論ドキュメント（`cma-theory-core`）や Webサイト（`tatsuki-nakamura.com`）の正本履歴保管、差分管理、Issue管理。
+### 補助基盤と外部チャネルの位置づけ
 
-### 3. Google AI Studio ＆ Google Cloud (cmd)
-- **役割**: デスクトップからの高度なモデル検証、`Source set A〜G` に基づく一次資料照会、および `gcloud` CLI によるホスティング環境へのデプロイ。
-
-### 4. X（`@tatsu97910` / Subscriptions / X Radar）
-- **役割**: 対外発信・支援者共有およびトレンド素材の観測チャネル（**外部AIへのタスク委譲・リポジトリ連携は行わない**）。
-- **担当業務**:
-  - **X Radar → Gemini 最短3ステップ**: X 上のトレンド素材や現場の空気感を観測し、素早く Gemini での思考整理・構造化へつなげる。
-  - **対外発信 ＆ Subscriptions**: 研究成果の発信、および研究の裏側や Antigravity との開発プロセスを支援者（購読者）へ共有する。
+- **独立監査AI（GPT等・限定投入）**：本人の監査許可がある場合のみ投入するセカンドオピニオン環境（第2節参照）。司令塔・正本管理者・実装主体にはしない。
+- **Google AI Studio / Gemini API（`@google/genai` SDK）**：`Source set A〜G` を指定した一次資料照会・定義整合検証。
+- **GitHub（`tatsukin910-beep`）**：理論定義書・スキル・Webサイトコードの唯一のバージョン管理中枢（個人アカウントと理論コアリポジトリ `cma-theory-core` の役割を区別して管理する）。
+- **Google Cloud / `gcloud` CLI**：クラウド同期・本番デプロイ（Cloudflare Workers 連携含む）。ローカル実行環境は Antigravity が管理する。
+- **X（`@tatsu97910` / Subscriptions / X Radar） / note（`tatsu97910`）**：対外発信と日常の反応観測、支援者へのプロセス共有を行う公開チャネル（外部AIへのタスク委譲やリポジトリ操作は一切行わない）。
 
 ---
 
-## 3. 基本の連携フロー（観測 → 照会・構造化 → 実装・検証 → 還元）
+## 2. 独立監査AI（GPT等）の限定投入と軽量引き継ぎプロトコル（恒久原則）
 
-1. **【観測（X Radar → Gemini 最短3ステップ）】**: X（`@tatsu97910` / Subscriptions / X Radar）でトレンド素材や当事者の声・問いかけを拾い、Gemini へ渡す。
-2. **【一次資料照会・境界監査（Gemini ＋ Gemini Notebook / Gemini API）】**: Gemini Notebook（NotebookLM）や Google Drive、または `# Gemini API handoff`（`Source set A〜G` を1つだけ指定）で一次資料の範囲を確認し、CMA理論（5層構造・非診断性・*Experience ≠ Theory*）との整合性を監査する。
-3. **【指示書・Issue作成（Gemini）】**: 実装や文書更新が必要なタスクを、Antigravity 向けの明確な実装指示書（または GitHub Issue）として作成する（Gemini はファイルを直接編集しない）。
-4. **【計画（Neon）→ 実装・テスト ＆ コミット前差分確認（Hydrogen）】**: Antigravity において、まず **Neon** で対象ファイルのみを確認して変更計画を立案し、計画確定後に **Hydrogen** へ切り替えてローカルでファイルを修正・テストする（単一書き込み原則）。**編集後は自動コミット・プッシュせず、必ず `git status` と `git diff` を提示して人間の確認をとる。**
-5. **【コミット・プッシュ ＆ デプロイ（Antigravity ＋ GitHub ＆ cmd）】**: 人間が差分を承認した上で、Antigravity 経由で GitHub にコミット＆プッシュし、必要に応じて `gcloud` を通じて本番環境へ公開する。
-6. **【還元（X）】**: 「こんなプロセスで実装・考察が進みました」という裏側を、通常投稿（`@tatsu97910`）や X Subscriptions を通じて発信する。
+### 4つの分離原則（外部AI活用時の基本姿勢）
 
----
+1. **経験は自分のもの**：理論や見立てへの批判は、当事者の経験や存在の否定ではない（*Experience ≠ Theory*）。
+2. **理論は更新できるもの**：未解決事項はメモして残し、完璧になるまで止めなくてよい。
+3. **AIの回答は検討材料**：Gemini も GPT も「正解（審判）」を下す立場ではない。
+4. **最終判断は自分自身**：採用・保留・棄却の最終決定権は常に中村達希本人にある。
 
-## 4. 安全原則（Hard Rules）
+### 運用境界と最小権限
 
-- **単一書き込み原則（Single-Writer Principle）**: リポジトリおよび GitHub への書き込み（ファイル作成・編集・マージ・コミット・プッシュ）は必ず **Antigravity 経由のみに一本化**する。他のAIや別セッションからの直接書き込み・競合を禁止する。
-- **コミット前差分確認（Mandatory Diff Review）**: 編集後は自動コミット・プッシュせず、必ず `git status` と `git diff` を提示して人間の確認をとる（AI任せにしない）。
-- **ソース汚染防止（Source Isolation）**: API 照会時は [gemini-api-handoff.md](../.agents/skills/ai-research-knowledge-management/references/gemini-api-handoff.md) に従い、`Source set A〜G` から**1つだけ**を指定する。
-- **正本の遵守と一次資料・解釈の分離**: CMA理論の正本は `Theory Definition v2.1.1`（DOI: `10.5281/zenodo.24737914`）。事実（原文）、著者の解釈、自身の仮説（CMA枠組み）を分けて記録し、混同させない。
-- **支援者への誠実さ**: X（Subscriptions 含む）での発信は、完成品だけでなく「AIとどう思考したか」「理論がどうアップデートされたか」というプロセスそのものを価値として提供する。
-- **Working Treeの保全**: 1指示＝1目的＝1コミットを原則とし、作業完了時に `git status` で余計な変更が残らないように整える。
+- **自己理解と研究監査の分離**：本人の経験・感情・自己理解のクロスチェック（`SELF`）は [ai-diff-self-understanding](../.agents/skills/ai-diff-self-understanding/SKILL.md) で扱う。研究成果物・コード・文献に対する監査（`RESEARCH` / `TECHNICAL` / `LITERATURE`）のみを本節のプロトコルで扱う。
+- **最小権限（読み取り・提案専用）**：当面は常時コネクタ連携を行わず、本人が必要な抜粋や `git diff` のみを手動で渡す運用を基本とする。以下の操作は一切許可しない。
+  - ローカル正本への直接書き込み、GitHub へのコミット・プッシュ
+  - Google Cloud IAM・課金・リソースの変更、Cloudflare への直接デプロイ
+  - Zenodo への正式公開操作、認証情報・秘密鍵へのアクセス
+- **提案の扱い**：外部AIが生成した修正案・コード・コマンドはすべて「提案」として扱い、本人の承認を経て Antigravity が実行する。
+- **実証レベルの境界**：外部AIによる仮想事例テストやAI間の一致は、Level B（内部監査・操作化・順方向／逆方向双方の仮説検証）の参考材料にとどめ、**Level C（外部実証）とはみなさない**。
 
----
+### 軽量引き継ぎテンプレート（5項目版）
 
-## 5. Gemini API（`@google/genai` SDK）接続・受け渡し標準フォーマット（`# Gemini API handoff`）
+外部AIへ監査を依頼するときは、運用負荷を抑えるため以下の**5項目**のみを渡す。
 
-Windows ローカル環境（Node.js / `@google/genai` SDK / Google AI Studio）から Gemini API に接続して一次資料照会・定義整合チェックを実行する際は、ソース汚染や定義の逸脱を防ぐため、以下の標準フォーマット（`# Gemini API handoff`）を使用する（正本：[gemini-api-handoff.md](../.agents/skills/ai-research-knowledge-management/references/gemini-api-handoff.md)）。
-
-```text
-# Gemini API handoff
-
-**Source set**: [A / B / C / D / E / F / G のどれか1つ]
-**Task**: [定義確認 / 方法 / 原稿チェック / 事例 / サイト / X / OS]
-**Question**:
-
-（ここに聴きたいことを書く。状況を先に一文置いてから、一つの区別や確認を聞く）
-
-**Constraints**:
-- Theory Definition v2.1.1（DOI: 10.5281/zenodo.24737914）を正本とする
-- Experience ≠ Theory
-- 旧版やアーカイブは参照しない
-- 数字やDOIはソースにあるものだけ使う
-
-**Output desired**:
-- [短い確認 / 引用付き指摘 / 言い換え案 / その他]
+```markdown
+【独立監査依頼（軽量5項目版）】
+1. 監査モード：RESEARCH（理論・方法論） / TECHNICAL（コード・差分） / LITERATURE（文献比較）
+2. 目的と対象：（対象ファイル名・コミットSHA・参照元の Source set）
+3. 固定・保護対象：（変更不可の正本・原則 例：Theory Definition v2.1.1［DOI: 10.5281/zenodo.24737914］、Research Validation Protocol v1.0［DOI: 10.5281/zenodo.25122758］、非診断性）
+4. 禁止事項：直接書き込み・推測補完・診断的断定・外部実証との混同を禁止（情報不足は「不明」と明記）
+5. 期待する出力：以下の5項目形式で返答すること（最終判断権は本人にある）
 ```
 
-### 運用ルール
-- **API経由の一次資料照会・検証**: Windows ローカル環境（Node.js / `@google/genai` SDK / Google AI Studio）から Gemini API に接続し、`# Gemini API handoff` 形式で `Source set A〜G` を1つだけ指定して一次資料照会・定義整合チェックを実行する。
-- **SDK統一と認証情報管理**: 公式 `@google/genai` SDK のみを使用し、旧SDK（`@google/generative-ai`）は使用しない。APIキーは環境変数（`GEMINI_API_KEY`）で管理し、ソースコードやドキュメントへ直書きしない。
-- **Source set の単一指定**: 目的に応じて A〜G から1つだけを指定し、`99_ARCHIVE` や未整理フォルダの混入を防ぐ（例：定義確認は原則 `A`）。
-- **Question の構造**: いきなり抽象的な定義を問うのではなく、**「状況を先に一文置いてから、一つの区別や確認を聞く」**形式に絞る。
-- **Constraints の厳守**: `Theory Definition v2.1.1`（DOI: `10.5281/zenodo.24737914`）正本固定、`Experience ≠ Theory`、旧版・アーカイブ参照禁止、ソース記載外の数字・DOI捏造禁止を毎回明示する。
-- **APIコスト・トークン最適化**:
-  - ツール定義は一度に全投入せず `defer_loading`（遅延読み込み）を活用する。
-  - 固定の理論規範・システム指示（`Theory Definition v2.1.1` / 4,096トークン以上）はプロンプトの最先頭に配置してコンテキストキャッシュを有効化し、2回目以降のAPI呼び出しコストを削減する。
+### 監査結果の返却フォーマット（5項目版）
+
+外部AIからの返答は、Gemini 側で再検討しやすいよう以下の**5項目**で受け取る。
+
+1. **判定**：`OK` / `要修正` / `要設計決定` / `不明`
+2. **確認できた事実と対象箇所**：該当ファイル・行・差分など根拠となる事実
+3. **指摘内容**：推論・仮説、および反証や代替説明
+4. **最小修正案**：最小限の変更案、または本人が確認すべき問い
+5. **不明事項・保留事項**：追加検証や設計判断が必要な点
 
 ---
 
-## 6. Antigravity（ローカル自律エージェント）基本運用フロー
+## 3. 標準ワークフロー（5ステップ・恒久原則）
+
+1. **観測・メモ化**：日常の気づきや X（X Radar含む）/ note の反応を、事実・感情・仮説に分けて言語化する（窓口：`cma-arrangement`）。
+2. **理論照合・API検証（Gemini）**：以下の公開済み正本と照らし合わせ、必要に応じて `Source set A〜G` を指定した `# Gemini API handoff` で一次資料を確認する。
+   - `Theory Definition v2.1.1`（DOI: `10.5281/zenodo.24737914` / Concept DOI: `10.5281/zenodo.21876468`）
+   - `Research Validation Protocol v1.0`（DOI: `10.5281/zenodo.25122758`）
+   - `Official Terminology v1.0.1` および確認済みの `CITATION.cff` 等
+   - ※未公開ドラフト（例：`Research Validation Protocol v1.1 Draft`）は公開済み正本と明確に区別して扱う。
+   - *（任意・本人許可時のみ）* 重要な理論改訂やコード変更の前に、第2節の軽量5項目版を用いて外部AI（GPT等）の独立監査を挟み、Gemini 側で差分を統合する。
+3. **実装指示書の作成（Gemini）**：対象ファイルパスと計画・実装の切り替え手順を明記した短い指示文を Antigravity 向けに作成する。
+4. **ローカル編集・差分確認（Antigravity）**：計画→実装の順でローカルファイルを編集し、コミット前に必ず `git status` と `git diff` を提示して承認を得る。
+5. **バージョン確定（Antigravity → GitHub ＆ 還元）**：承認後に `main` ブランチへコミット＆プッシュし、必要に応じて `gcloud` で本番環境へ反映する。プロセスや学びは X（通常投稿 / Subscriptions）や note で還元する。
+
+---
+
+## 4. Antigravity 運用・モデル使い分け＆トークン節約プロトコル（環境依存設定）
+
+※本節および第5節は利用中のツール・API仕様に依存する運用設定であり、公式仕様や実測に応じて随時見直す。
 
 ### モデル使い分け＆トークン節約原則
-- **役割分担の徹底**: **Neon** は「計画・設計・変更手順の立案」のみを担当し、具体的なコード記述・ファイル編集・バグ修正・テスト実行・`git` コマンド確認はすべて **Hydrogen** に任せる。
-- **パス指定とコンテキスト分離**: リポジトリ全体を読み込ませず、対象ファイルのパスのみ（目安1〜3個）をピンポイントで指定する。サブタスクや別作業へ移る際は、必ず新しい独立したスレッド（小さなコンテキスト）に分ける。
-- **思考レベルと入力の最適化**: 単純作業では思考レベル（`thinking_level`）を下げ、画像は低解像度設定、PDFは参照ページのみ切り出し、長い動画はキーフレーム処理を活用する。
 
-### 操作フロー（標準サイクル）
-1. **ワークスペースを開く**: 作業対象のリポジトリのみを開く（例: `C:\Users\tatsu\.gemini\antigravity\scratch\cma-theory-core`）。
-2. **計画フェーズ（Neon）**: 対象ファイルのパスのみ（目安1〜3個）をピンポイントで指定し、変更計画と差分案の提示のみを行わせる（この段階ではファイルを書き換えない）。
-3. **実装フェーズ（Hydrogen）**: 計画確定後にモデルを **Hydrogen** に切り替え、ファイル編集・テスト実行を行う。画面上の差分を確認し、意図と異なる場合は「Reject」で即座に差し戻す。
-4. **変更内容の最終検証**: ターミナルで `git status` と `git diff` を実行・提示し、意図しない変更がないか人間が精査する。
-5. **コミット・プッシュ（承認と記録）**: 人間側で最終確認した上で、Antigravity 経由でコミットおよびプッシュを実行する。
+1. **計画と実装のモデル分離（Neon → Hydrogen）**
+   - **計画フェーズ（Neon）**：要件の整理、変更対象ファイルの特定、実装手順の設計（プランニング）のみを担当させる（この段階ではファイルを編集しない）。
+   - **実装フェーズ（Hydrogen）**：計画確定後に **Hydrogen** へ切り替え、具体的なコード記述、ファイル編集、バグ修正、ビルド・テスト実行、`git` コマンド確認をすべて担当させる。
+2. **パス指定とコンテキストの独立化**
+   - クォータ消費を抑えるための運用目安として、リポジトリ全体を読み込ませず編集対象ファイルのパスのみ（目安1〜3個）をピンポイントで渡す。
+   - 別タスク・別ファイル群へ移る際は、同一スレッドで続けず新しい独立したスレッド（小さなコンテキスト）に分割する。
+3. **入力・思考レベルの最適化**
+   - 単純な修正・定型作業では思考レベル（`thinking_level` 等の対応パラメータ）を下げ、画像は低解像度設定、PDFは参照ページのみ切り出すなど入力トークンを最小化する。
+
+### 人間向け操作フロー（標準サイクル）
+
+1. **ワークスペースを開く**：作業対象のリポジトリのみを開く（例: `C:\Users\tatsu\.gemini\antigravity\scratch\cma-theory-core`）。
+2. **計画フェーズ（Neon）**：対象ファイルのパスのみ（目安1〜3個）をピンポイントで指定し、変更計画と差分案の提示のみを行わせる（この段階ではファイルを書き換えない）。
+3. **実装フェーズ（Hydrogen）**：計画確定後にモデルを **Hydrogen** に切り替え、ファイル編集・テスト実行を行う。画面上の差分を確認し、意図と異なる場合は「Reject」で即座に差し戻す。
+4. **変更内容の最終検証**：ターミナルで `git status` と `git diff` を実行・提示し、意図しない変更がないか人間が精査する。
+5. **コミット・プッシュ（承認と記録）**：人間側で最終確認した上で、Antigravity 経由でコミットおよびプッシュを実行する。
 
 ### Gemini Notebook MCP クイック再接続コマンド（有効期限：1時間）
+
 `401 Unauthorized` / `403 Forbidden` 発生時は、以下の順で再認証・トークン更新を行い、**Antigravity を再起動**する（詳細：[gemini-notebook-mcp.md](./gemini-notebook-mcp.md)）。
 
 ```powershell
@@ -143,10 +147,73 @@ gcloud auth application-default login `
 
 ---
 
+## 5. Gemini API（`@google/genai` SDK）接続・運用ルール（環境依存設定）
+
+Windows ローカル環境（Node.js / `@google/genai` SDK / Google AI Studio）から Gemini API に接続して一次資料照会・定義整合チェックを実行する際は、ソース汚染や定義の逸脱を防ぐため、以下の標準フォーマット（`# Gemini API handoff`）を使用する（正本：[gemini-api-handoff.md](../.agents/skills/ai-research-knowledge-management/references/gemini-api-handoff.md)）。
+
+```text
+# Gemini API handoff
+
+**Source set**: [A / B / C / D / E / F / G のどれか1つ]
+**Task**: [定義確認 / 方法 / 原稿チェック / 事例 / サイト / X / OS]
+**Question**:
+
+（ここに聴きたいことを書く。状況を先に一文置いてから、一つの区別または確認を聞く）
+
+**Constraints**:
+- Theory Definition v2.1.1（DOI: 10.5281/zenodo.24737914）を正本とする
+- Experience ≠ Theory
+- 旧版やアーカイブは参照しない
+- 数字やDOIはソースにあるものだけ使う
+
+**Output desired**:
+- [短い確認 / 引用付き指摘 / 言い換え案 / その他]
+```
+
+### 運用ルール
+
+- **SDK統一と認証情報管理**：公式 `@google/genai` SDK のみを使用し、旧SDK（`@google/generative-ai`）は使用しない。APIキーは環境変数（`GEMINI_API_KEY`）で管理し、ソースコードやドキュメントへ直書きしない。
+- **単一ソースセット照会**：`# Gemini API handoff` 形式で `Source set A〜G` から**1つだけ**を指定し、`99_ARCHIVE` や未整理フォルダの混入を防ぐ（例：定義確認は原則 `A`）。
+- **Question の構造**：いきなり抽象的な定義を問うのではなく、**「状況を先に一文置いてから、一つの区別や確認を聞く」**形式に絞る。
+- **ツールの遅延読み込み（`defer_loading` 等）**：API 呼び出し時は全ツール定義を一括でプロンプトに入れず、対応機能を用いて必要時のみ読み込む。
+- **プレフィックスキャッシュの活用**：共通のシステム指示や正本規範（`Theory Definition v2.1.1` 等）をプロンプトの最先頭に固定配置し、API 仕様のキャッシュ最小トークン要件を満たす形でコンテキストキャッシュを活用する。
+
+---
+
+## 6. 現行スキル構成との棲み分けマップ（恒久原則）
+
+| スキル名 | 主責務 | 境界・連携ルール |
+| :--- | :--- | :--- |
+| **`ai-research-knowledge-management`** | デスクトップ運用全体図（v2.6） | Gemini ＋ Antigravity の2本柱サイクル、独立監査AIの限定投入原則、環境依存設定の統括 |
+| **`cma-arrangement`** | 日常窓口・壁打ち・平易化・整形・現場連携 | メニュー提示、思考整理、`handoff` 整形、介護・福祉現場の対話型研修（研究用事例収集とは分離）。旧 `cma-spark-clerk` |
+| **`cma-paper-thesis-apa`** | 学術原稿・論文体系化 | APA 7th 準拠の査読論文執筆、Theory Definition 正本・ステータス保守。旧 `cma-academic-manuscript-preparation` |
+| **`ai-diff-self-understanding`** | AI間差分分析・自己理解統合（SELF） | Geminiの分析を基準資料とした他AI向け指示書作成と差分統合。ローカル編集・GitHub操作・理論正本改訂は行わない |
+
+※ Google Drive フォルダ整理（`CMA/00_MASTER`〜`99_ARCHIVE` の階層維持）や `Source set A〜G` の境界管理は、独立スキルではなく本アーキテクチャおよび Antigravity / Drive 運用の標準ルールとして扱う（詳細：[source-sets.md](../.agents/skills/ai-research-knowledge-management/references/source-sets.md)）。
+※ `cma-x-post-strategy` は現在無効化中のため、現役マップの対象外とする。
+※ 研究・技術・文献監査（`RESEARCH` / `TECHNICAL` / `LITERATURE`）の実行頻度が高まった場合は、将来的に独立スキル（例：`cma-independent-audit`）への切り出しを検討する。
+
+---
+
+## 7. 安全原則（Hard Rules）
+
+- **単一書き込み原則（Single-Writer Principle）**：GitHub およびローカルリポジトリへの書き込み（ファイル作成・編集・マージ・コミット・プッシュ）は、必ず Antigravity 経由のみで行う。
+- **外部AIの読み取り専用原則**：GPT等の外部AIには書き込み・デプロイ・公開・認証情報アクセスを一切許可しない。
+- **コミット前差分確認（Mandatory Diff Review）**：Antigravity はファイル編集後、自動プッシュせず必ず `git status` と `git diff` を提示する。
+- **ソース汚染防止（Source Isolation）**：API 照会および外部AI監査時は、対象となる単一の `Source set` または必要箇所の抜粋のみを渡す。旧版や `99_ARCHIVE` は参照しない。
+- **Experience ≠ Theory ＆ 非診断性**：当事者経験の記述と理論的定義を混同せず、診断的表現（断定・病理化）を排除する。第5層は「身体・記憶の断片化」を正本表記とする。
+- **実証レベルの峻別**：順方向・逆方向双方の Level B 仮説境界を守り、AIによる仮想事例テストやAI間の一致を Level C（外部実証）として扱わない。
+- **最終決定権の保持**：すべての採用・保留・棄却の最終判断権は、常に中村達希本人にある。
+- **支援者への誠実さ**：X（Subscriptions 含む）での発信は、完成品だけでなく「AIとどう思考したか」「理論がどうアップデートされたか」というプロセスそのものを価値として提供する。
+- **Working Tree の保全**：1指示＝1目的＝1コミットを原則とし、作業完了時に `git status` で余計な変更が残らないように整える。
+
+---
+
 ## 関連スキル・ドキュメント
+- [ai-research-knowledge-management](../.agents/skills/ai-research-knowledge-management/SKILL.md)
 - [Source sets (A〜G) 境界定義・Drive構造](../.agents/skills/ai-research-knowledge-management/references/source-sets.md)
 - [Gemini API handoff テンプレート正本](../.agents/skills/ai-research-knowledge-management/references/gemini-api-handoff.md)
+- [ai-diff-self-understanding](../.agents/skills/ai-diff-self-understanding/SKILL.md)
 - 日常窓口スキル：`cma-arrangement`（Gemini 側スキル管理／旧 `cma-spark` から移行）
-- [ai-research-knowledge-management](../.agents/skills/ai-research-knowledge-management/SKILL.md)
 - [Gemini Notebook MCP 連携・運用手順](./gemini-notebook-mcp.md)
 - [repositories.md](./repositories.md)
