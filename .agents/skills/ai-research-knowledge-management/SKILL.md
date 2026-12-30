@@ -1,11 +1,11 @@
 ---
 name: ai-research-knowledge-management
-description: CMA研究および関連サイト・ツール開発における、Gemini（思考・理論の司令塔）と Antigravity（ローカル実装・GitHub管理）の2本柱によるデスクトップ運用アーキテクチャ（Version 2.7：独立監査AIの限定投入・4つの分離原則・軽量5項目引き継ぎ・研究根拠4区分・批判的監査チェックリスト・運用補足、環境依存設定の分離、Theory Definition v2.1.1 ＆ Research Validation Protocol v1.0 対応）。
+description: CMA研究および関連サイト・ツール開発における、Gemini Pro（思考・理論の司令塔）と Antigravity（ローカル実装・GitHub管理）の2本柱および4AI役割分担によるデスクトップ運用アーキテクチャ（Version 2.8：4AI安全境界・独立監査AIの限定投入・4つの分離原則・軽量5項目引き継ぎ・研究根拠4区分・批判的監査チェックリスト・運用補足、環境依存設定の分離、Theory Definition v2.1.1 ＆ Research Validation Protocol v1.0 対応）。
 type: workflow
 lifecycle: active
 ---
 
-# AI Research & Knowledge Management Architecture (Version 2.7)
+# AI Research & Knowledge Management Architecture (Version 2.8)
 
 本アーキテクチャは、**恒久的な研究・運用原則（第1〜3節・第6〜7節）** と **環境依存の運用設定（第4〜5節および補足）** を明確に分離して管理する。
 
@@ -15,17 +15,29 @@ lifecycle: active
 
 複数の対話AIへ開発・リポジトリ操作・設計タスクを分散させると、同一ファイルへの二重コミットや定義のズレが発生する。これを防ぐため、運用中枢は以下の**2本柱**に一本化する。
 
-1. **Gemini（思考・理論の司令塔・正本管理）**
-   - 担当：思考の整理、CMA理論（5層構造・第5層「身体・記憶の断片化」・非診断性・Experience ≠ Theory・順方向／逆方向双方の Level B 仮説境界）の監査、Google Drive 一次資料の照会、`# Gemini API handoff` 指示書および Antigravity 向け実装指示書の作成。
-   - 特徴：ローカルファイルの直接書き換えは行わず、設計と指示出しに専念する。
+1. **Gemini Pro（メインAI：思考・理論の司令塔・正本管理）**
+   - 担当：思考の整理、CMA理論の定義保護（`Theory Definition v2.1.1`・5層構造・第5層「身体・記憶の断片化」・非診断性・`Experience ≠ Theory`・L01–04／L05分離・順方向／逆方向双方の Level B 仮説境界）および監査、Google Drive 一次資料の照会、`# Gemini API handoff` 指示書および Antigravity 向け実装指示書の作成。
+   - 特徴：ローカルファイルの直接書き換えは行わず、設計と指示出しに専念する。仮説検証の自動保存は禁止し、定義への組み込み前には必ず本人確認を徹底する。
 
-2. **Google Antigravity（デスクトップ自律開発・GitHub管理）**
+2. **Google Antigravity（ローカル実装・GitHub管理）**
    - 担当：Windows ローカル環境（`cma-theory-core` / `tatsuki-nakamura` 等）のファイル編集、差分（`git diff`）確認、テスト実行、GitHub へのコミット＆プッシュ。
-   - 特徴：実際のファイル変更とバージョン管理を一手に担う唯一の実働エージェント。
+   - 特徴：実際のファイル変更とバージョン管理を一手に担う唯一の実装・反映主体。
+
+### 4AI 役割分担と安全境界
+
+| AI / ツール | 位置づけ | 許可される役割 | 安全境界・禁止事項 |
+| :--- | :--- | :--- | :--- |
+| **Gemini Pro** | メインAI（司令塔） | 思考・理論の司令塔、定義保護（`Theory Definition v2.1.1`・非診断性・`Experience ≠ Theory`・L01–04／L05分離） | 仮説検証の自動保存禁止・定義組み込み前の本人確認徹底。ローカル直接編集は行わない |
+| **Antigravity** | ローカル実装・GitHub 管理 | ローカル編集、差分確認、テスト実行、コミット／プッシュ | 唯一の実装・反映主体。コミット前に必ず差分確認・承認を得る |
+| **GPT** | サブエージェント（writer決定版） | 論文査読・反論・定義解釈・下書き補助のみ | 出力は未決定・未反映（正本・最終記録へ直接反映しない） |
+| **Grok** | X 運用補助 | X アルゴリズム調査・投稿の見え方調整のみ | 理論定義・正本管理・リポジトリ操作には関与させない |
+| **MUSE** | SNS 投稿補助 | Instagram 等の SNS 投稿のみ | `00_MASTER`・`03_PUBLICATIONS` 非接触 |
 
 ### 補助基盤と外部チャネルの位置づけ
 
-- **独立監査AI（GPT等・限定投入）**：本人の監査許可がある場合のみ投入するセカンドオピニオン環境（第2節参照）。司令塔・正本管理者・実装主体にはしない。
+- **GPT（サブエージェント／writer決定版・独立監査AIとして限定投入）**：論文査読・反論・定義解釈・下書き補助および本人の監査許可がある場合のセカンドオピニオン環境に限定する（第2節参照）。出力は未決定・未反映とし、司令塔・正本管理者・実装主体にはしない。
+- **Grok**：X アルゴリズム調査および投稿の見え方調整のみに限定する。
+- **MUSE**：Instagram 等の SNS 投稿のみに限定し、`00_MASTER`・`03_PUBLICATIONS` には一切接触させない。
 - **Google AI Studio / Gemini API（`@google/genai` SDK）**：`Source set A〜G` を指定した一次資料照会・定義整合検証。
 - **GitHub（`tatsukin910-beep`）**：理論定義書・スキル・Webサイトコードの唯一のバージョン管理中枢（個人アカウントと理論コアリポジトリ `cma-theory-core` の役割を区別して管理する）。
 - **Google Cloud / `gcloud` CLI**：クラウド同期・本番デプロイ（Cloudflare Workers 連携含む）。ローカル実行環境は Antigravity が管理する。
@@ -165,7 +177,7 @@ lifecycle: active
 
 | スキル名 | 主責務 | 境界・連携ルール |
 | :--- | :--- | :--- |
-| **`ai-research-knowledge-management`** | デスクトップ運用全体図（v2.7） | Gemini ＋ Antigravity の2本柱サイクル、独立監査AIの限定投入原則、環境依存設定の統括 |
+| **`ai-research-knowledge-management`** | デスクトップ運用全体図（v2.8） | Gemini Pro ＋ Antigravity の2本柱サイクル、4AI役割分担・安全境界、独立監査AIの限定投入原則、環境依存設定の統括 |
 | **`cma-arrangement`** | 日常窓口・壁打ち・平易化・整形・現場連携 | メニュー提示、思考整理、`handoff` 整形、介護・福祉現場の対話型研修（研究用事例収集とは分離）。旧 `cma-spark-clerk` |
 | **`cma-paper-thesis-apa`** | 学術原稿・論文体系化 | APA 7th 準拠の査読論文執筆、Theory Definition 正本・ステータス保守。旧 `cma-academic-manuscript-preparation` |
 | **`ai-diff-self-understanding`** | AI間差分分析・自己理解統合（SELF） | Geminiの分析を基準資料とした他AI向け指示書作成と差分統合。ローカル編集・GitHub操作・理論正本改訂は行わない |
@@ -178,8 +190,9 @@ lifecycle: active
 
 ## 7. 安全原則（Hard Rules）
 
-- **単一書き込み原則**：GitHub およびローカルリポジトリへの書き込みは、必ず Antigravity 経由のみで行う。
-- **外部AIの読み取り専用原則**：GPT等の外部AIには書き込み・デプロイ・公開・認証情報アクセスを一切許可しない。
+- **単一書き込み原則**：GitHub およびローカルリポジトリへの書き込みは、唯一の実装・反映主体である Antigravity 経由のみで行う。
+- **定義保護と本人確認の徹底（Gemini Pro）**：仮説検証の自動保存を禁止し、理論定義への組み込み前には必ず本人確認を行う。`Theory Definition v2.1.1`・非診断性・`Experience ≠ Theory`・L01–04／L05分離を厳守する。
+- **外部AIの読み取り専用・未反映原則**：GPT（サブエージェント／writer決定版）の出力は未決定・未反映として扱い、正本・最終記録へ直接反映しない。GPT・Grok・MUSE 等の外部AIには書き込み・デプロイ・公開・認証情報アクセスを一切許可せず、MUSE は `00_MASTER`・`03_PUBLICATIONS` 非接触とする。
 - **コミット前差分確認**：Antigravity はファイル編集後、自動プッシュせず必ず `git status` と `git diff` を提示する。
 - **ソース汚染防止**：API 照会および外部AI監査時は、対象となる単一の `Source set` または必要箇所の抜粋のみを渡す。旧版や `99_ARCHIVE` は参照しない。
 - **Experience ≠ Theory ＆ 非診断性**：当事者経験の記述と理論的定義を混同せず、診断的表現（断定・病理化）を排除する。第5層は「身体・記憶の断片化」を正本表記とする。

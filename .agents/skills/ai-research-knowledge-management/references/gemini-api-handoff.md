@@ -27,7 +27,7 @@ Do not load the full CMA/ tree. Specify exactly one source set (A–G).
 
 ## Rules
 
-- Source set must match the catalog in `source-set-catalog.md`.
+- Source set must match the catalog in `source-sets.md`.
 - Question starts with a recognizable situation, then one distinction or confirmation.
 - Constraints are always included. Do not weaken them.
 - This is packaging for an API call. It is not theory editing and not a replacement for Theory Definition v2.1.1.
