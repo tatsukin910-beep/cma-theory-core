@@ -91,7 +91,7 @@ AI間差分分析・自己理解統合指示書
 
 ## Relationship with Other Skills
 
-- **`ai-research-knowledge-management`**: 本スキルは自己理解のクロスチェック（`SELF`）に特化する。研究成果物・コード・文献の監査（`RESEARCH` / `TECHNICAL` / `LITERATURE`）や、ローカルファイル編集・GitHub操作・CMA理論正本の改訂は行わず、必要時は `ai-research-knowledge-management`（v2.6の軽量5項目版）や該当する専門スキルへ引き継ぐ。
+- **`ai-research-knowledge-management`**: 本スキルは自己理解のクロスチェック（`SELF`）に特化する。研究成果物・コード・文献の監査（`RESEARCH` / `TECHNICAL` / `LITERATURE`）や、ローカルファイル編集・GitHub操作・CMA理論正本の改訂は行わず、必要時は `ai-research-knowledge-management`（v2.8の軽量5項目版）や該当する専門スキルへ引き継ぐ。
 
 ## Gotchas
 

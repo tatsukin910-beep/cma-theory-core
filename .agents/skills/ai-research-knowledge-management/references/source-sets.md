@@ -2,7 +2,7 @@
 
 Google AI（Gemini / NotebookLM / Gems / Gemini API）へ CMA 関連資料を投入・照会する際の **Source sets (A〜G)** 区分、Google Drive ホームツリー構造、プロダクト別容量ルール、および除外条件を定める。
 
-本資料は `ai-research-knowledge-management`（v2.6）における2本柱体制（**Gemini ＋ Antigravity**）および **独立監査AI（限定投入）** の運用境界に基づく参照正本であり、理論定義そのものの改稿は行わない。
+本資料は `ai-research-knowledge-management`（v2.8）における2本柱体制（**Gemini ＋ Antigravity**）および **独立監査AI（限定投入）** の運用境界に基づく参照正本であり、理論定義そのものの改稿は行わない。
 
 ---
 
@@ -16,7 +16,7 @@ Google AI（Gemini / NotebookLM / Gems / Gemini API）へ CMA 関連資料を投
 
 ## Home Tree（Google Drive 構成・参照用）
 
-CMA ホームフォルダ ID: `12nvo-Reqj9AvOK7NrVqbnFS_l8RRuG5H`
+CMA ホームフォルダ ID: `<PRIVATE_DRIVE_FOLDER_ID>`（個人 Google Drive 管理・ID非公開）
 
 ```text
 CMA/
